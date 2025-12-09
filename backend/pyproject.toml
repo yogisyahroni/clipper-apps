@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipperpro-backend"
+version = "1.0.0"
+description = "Backend untuk aplikasi ClipperPro Desktop"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "ClipperPro Team", email = "team@clipperpro.example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "fastapi==0.104.1",
+    "uvicorn[standard]==0.24.0",
+    "sqlalchemy==2.0.23",
+    "psutil==5.9.6",
+    "pynvml==11.5.0",
+    "pydantic==2.5.0",
+    "pydantic-settings==2.1.0",
+    "ffmpeg-python==0.2.0",
+    "faster-whisper==0.10.0",
+    "opencv-python==4.8.1.78",
+    "mediapipe==0.10.7",
+    "numpy==1.24.3",
+    "pillow==10.1.0",
+    "python-multipart==0.0.6",
+    "alembic==1.13.1",
+    "python-dotenv==1.0.0",
+    "pyinstaller==6.3.0",
+    "torch==2.1.2",
+    "torchaudio==2.1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.2.5",
+    "pytest-cov>=3.0.0",
+    "black>=22.3.0",
+    "flake8>=4.0.1",
+    "mypy>=0.950",
+    "isort>=5.10.1",
+]

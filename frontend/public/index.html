@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipperPro Desktop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        #root {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .app-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: #252525;
+            padding: 20px;
+            border-right: 1px solid #333;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .header {
+            height: 60px;
+            background-color: #333;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #444;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #1e1e1e;
+        }
+        
+        .project-list {
+            list-style: none;
+        }
+        
+        .project-item {
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #333;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .project-item:hover {
+            background-color: #444;
+        }
+        
+        .project-item.active {
+            background-color: #007acc;
+        }
+        
+        .btn {
+            background-color: #007acc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: #005a9e;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #545b62;
+        }
+        
+        .hardware-status {
+            background-color: #2d2d2d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .status-label {
+            font-weight: bold;
+        }
+        
+        .status-value {
+            color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div class="app-container">
+            <div class="sidebar">
+                <h2>ClipperPro</h2>
+                <button id="new-project-btn" class="btn">New Project</button>
+                <h3>Projects</h3>
+                <ul class="project-list" id="project-list">
+                    <!-- Projects will be loaded here -->
+                </ul>
+            </div>
+            <div class="main-content">
+                <div class="header">
+                    <h1 id="current-project-name">Dashboard</h1>
+                </div>
+                <div class="content" id="main-content">
+                    <!-- Main content will be loaded here -->
+                    <div class="hardware-status">
+                        <h3>System Status</h3>
+                        <div class="status-item">
+                            <span class="status-label">CPU:</span>
+                            <span class="status-value" id="cpu-status">Idle</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">GPU:</span>
+                            <span class="status-value" id="gpu-status">Idle</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">RAM:</span>
+                            <span class="status-value" id="ram-status">Idle</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <button id="import-media-btn" class="btn">Import Media</button>
+                        <button id="start-transcription-btn" class="btn btn-secondary">Transcribe</button>
+                        <button id="render-clip-btn" class="btn btn-secondary">Render Clip</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
