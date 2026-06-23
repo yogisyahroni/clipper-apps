@@ -22,7 +22,7 @@
  "author": "ClipperPro Team",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^28.0.0",
+    "electron": "^42.4.1",
     "electron-builder": "^24.6.0"
   },
   "dependencies": {
