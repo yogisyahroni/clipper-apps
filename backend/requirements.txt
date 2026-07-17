@@ -10,10 +10,10 @@ faster-whisper==0.10.0
 opencv-python==4.8.1.78
 mediapipe==0.10.7
 numpy==1.24.3
-pillow==10.1.0
-python-multipart==0.0.6
+pillow==12.2.0
+python-multipart==0.0.31
 alembic==1.13.1
-python-dotenv==1.0.0
+python-dotenv==1.2.2
 pyinstaller==6.3.0
-torch==2.1.2
+torch==2.13.0
 torchaudio==2.1.2
